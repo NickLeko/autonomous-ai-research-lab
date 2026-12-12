@@ -1,23 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four experiments and two AI reviews</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four experiments on a MacBook Air · Autonomous AI Research Lab</title>
+<meta name="description" content="Explore four small-model studies, two AI reviews and the corrections that changed the conclusions.">
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,5vw,64px);max-width:1050px;background:#f9f7f1;color:#183237;font:17px/1.58 system-ui}header{border-top:4px solid;padding-top:18px}small,b{font: bold .78rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#086156}h1,h2{font:normal clamp(2.6rem,6.1vw,4.8rem)/1.05 Georgia,serif;letter-spacing:-.035em;margin:.42em 0}h2{font-size:2rem}header p{max-width:710px;font-size:1.15rem}a{color:#095b57;text-underline-offset:.2em}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin:2.4rem 0;gap:1.4rem 2rem}nav a{color:inherit;border-top:1px solid #839894;display:block;text-decoration:none;padding:14px 0}nav a:hover,nav a:focus-visible{color:#016659;background:#eeeee5}strong{display:block;font:normal 1.65rem/1.2 Georgia,serif;margin:.28em 0}article{padding:1.3rem 1.6rem;border-left:4px solid #a74e21;background:#fff0d9}footer{margin-top:2rem}li+li{margin-top:.6em}
-</style></head><body>
-<header><small>Research archive &nbsp; / &nbsp; December 2026</small>
-<h1>Four experiments<br>and two AI reviews</h1>
-<p>A human-directed study on one MacBook Air. A frozen model, an external detector and a disagreement about what a score can tell us.</p>
-<p><b>Final primary result</b> &nbsp; 0 of 4 families met the full criterion. All four missed both accuracy floors on a simple folder comparison.</p></header>
-<nav aria-label="Archived interactive reports">
-<a href="experiments/study/report.html"><b>01 &nbsp; Counting ↗</b><strong>Learning from totals</strong>Change the list and compare five fits at each training size.</a>
-<a href="experiments/forecast/report.html"><b>02 &nbsp; Distance ↗</b><strong>Predicting false matches</strong>Reindex positions and move the cutoff under fixed scores.</a>
-<a href="experiments/native/report.html"><b>03 &nbsp; Native outputs ↗</b><strong>Two questions, 640 yeses</strong>Vary class prevalence and watch the same correction change sign.</a>
-<a href="experiments/valence/report.html"><b>04 &nbsp; Irrelevant cues ↗</b><strong>Which folder?</strong>Change the mix for five checkpoints and read the forecast limitations.</a></nav>
-<article id="corrections"><h2>What changed after review</h2>
-<ul><li>The first reviewer overlooked a simple counterexample. AUC below half can coexist with a useful increasing cutoff.</li>
-<li>Only SmolLM2 widened the aligned–opposed accuracy gap in the original five-checkpoint comparison. Fixed scores cannot reveal a change in causal sensitivity. Moving the folder line first reduced opposed accuracy from 49.06% to 31.88% after centering, even as overall accuracy rose.</li>
-<li>Qwen 1.5B separated true from false perfectly in the original layout and sample. New texts produced two inverted pairs. A layout change also broke perfection.</li>
-<li>These are historical AI reports. Restricted transfer results were removed. Read the release notes before relying on earlier conclusions. No human academic peer review has occurred.</li></ul>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(1.2rem,5vw,4rem);max-width:72rem;background:#f7f6f0;color:#142d36;font:1.08rem/1.56 system-ui,sans-serif}
+a{color:#095c56;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #aa410e;outline-offset:4px}
+header,footer{display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between;padding:1.4rem 0;border-bottom:1px solid #bccac5}
+header b,nav b{font:700 .85rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+h1,h2,strong{font-family:Georgia,serif;font-weight:normal;line-height:1.08;letter-spacing:-.025em}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);max-width:17ch;margin:.65em 0 .35em}
+p{max-width:67ch}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));gap:1rem;margin:2rem 0}
+nav a{color:inherit;text-decoration:none;border:1px solid #bdcbc5;border-top:4px solid #17685e;background:#fffefa;padding:1.35rem}
+nav a:hover,nav a:focus-visible{background:#e4f0e9}
+nav b{color:#126057}
+nav b span{float:right;font-size:1.1rem}
+strong{display:block;font-size:1.85rem;margin:.45em 0}
+article{padding:1.5rem clamp(1.2rem,4vw,2.6rem);background:#163842;color:#fffdfa}
+article a{color:#aeead8}
+h2{font-size:2.2rem;margin:.3em 0}
+li{margin:.8em 0;max-width:74ch}
+ul{padding-left:1.2em}
+footer{font-size:1rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<header><b>Autonomous AI Research Lab</b><a href="https://github.com/NickLeko/autonomous-ai-research-lab">View on GitHub ↗</a></header>
+<main>
+<h1>Four experiments on a MacBook Air</h1>
+<p>Can a small model learn from experience? A human directed the work, an AI investigator ran the experiments and a second AI challenged the findings. The question shifted from learning to what a model’s answers can hide.</p>
+<p><b>None of four model families passed the final combined test.</b> Explore the evidence below or start with the <a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/docs/autonomous-research-case-study.md">story of the collaboration</a>.</p>
+<nav aria-label="Interactive reports">
+<a href="experiments/study/report.html"><b>01 · Counting <span aria-hidden="true">→</span></b><strong>Learning from totals</strong>Change the list conditions. See where an external detector learned to count while the language model stayed frozen.</a>
+<a href="experiments/forecast/report.html"><b>02 · Forecasting <span aria-hidden="true">→</span></b><strong>Predicting false matches</strong>Inspect errors at different distances, then move the decision threshold while keeping scores fixed.</a>
+<a href="experiments/native/report.html"><b>03 · Native answers <span aria-hidden="true">→</span></b><strong>Two questions, 640 yeses</strong>Change the proportion of positive reviews and see when the same correction starts to hurt accuracy.</a>
+<a href="experiments/valence/report.html"><b>04 · Sentiment <span aria-hidden="true">→</span></b><strong>Which folder?</strong>Choose a checkpoint and vary how often the sentiment of a review agrees with the correct answer.</a>
+</nav>
+<article id="corrections">
+<h2>What changed after review</h2>
+<ul>
+<li>The first AI reviewer made a mathematical error. A <a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/experiments/valence/REVIEW_RESPONSE.md">six-score counterexample</a> shows how a ranking worse than chance can still have a useful cutoff.</li>
+<li>Only SmolLM2 widened the accuracy gap in the original five-checkpoint comparison. When the folder appeared first, centering raised overall accuracy but dropped accuracy from 49.06% to 31.88% when sentiment opposed the answer. Changing the cutoff leaves the scores fixed. A causal effect of sentiment remains unproven.</li>
+<li>Qwen 1.5B ranked true above false perfectly on the original sample. New texts produced two inverted pairs. A change in layout also broke perfect separation.</li>
+</ul>
+<a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/reviews/README.md">Both AI reviews</a> &nbsp;·&nbsp; <a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/docs/verification-report.md">Verification and corrections</a>
 </article>
-<footer>Text files in the repository &nbsp; <a href="docs/technical-note.md">Technical note</a> · <a href="docs/autonomous-research-case-study.md">Case study</a> · <a href="reviews/README.md">Reviews</a> · <a href="docs/verification-report.md">Verification</a></footer>
-</body></html>
+<p>These historical AI reports omit restricted transfer findings. This exploratory case study has had no independent human academic peer review. <a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/docs/reviewer-brief.md">Human feedback is welcome.</a></p>
+</main>
+<footer><a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/docs/technical-note.md">Technical note</a><a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/CONTRIBUTIONS.md">Who did what</a><a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/docs/reproduction.md">Reproduction</a><a href="https://github.com/NickLeko/autonomous-ai-research-lab/blob/main/docs/rights.md">Data and licensing</a></footer>
+</body>
+</html>

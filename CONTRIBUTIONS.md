@@ -11,7 +11,7 @@
 
 ## Release attribution
 
-NickLeko is the GitHub owner and authorized the private deposit and MIT grant for eligible original software. Generic archive commits preserve privacy. They identify the packaging process, not individual experiment authors. Historical reviewer statements about an unspecified model, absent license or pending hosting refer to the earlier snapshots. This file and [current license scope](docs/rights.md) supersede them. The AI systems are credited for their documented functions. No human validation or academic affiliation is inferred from repository ownership.
+NickLeko is the GitHub owner and authorized the public release and MIT grant for eligible original software. Generic archive commits preserve privacy. They identify the packaging process, not individual experiment authors. Historical reviewer statements about an unspecified model, absent license or pending hosting refer to the earlier snapshots. This file and [current license scope](docs/rights.md) supersede them. The AI systems are credited for their documented functions. No human validation or academic affiliation is inferred from repository ownership.
 
 ## Sequence
 

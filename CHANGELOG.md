@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.0 · 12 December 2026
+
+Initial public case study. Linked the interactive reports and corrections, clarified human and AI roles, and required a separately authorized local copy for the restricted transfer input. The scientific record and locked protocols are unchanged.
+
 ## 0.1.0-rc.2 · Private GitHub edition
 
 Applied MIT to eligible original code, reconciled attribution, removed semantic and review data exports, and kept comparison hashes for authorized reruns. The previous local candidate and its Git objects are outside this history. No new experiment.

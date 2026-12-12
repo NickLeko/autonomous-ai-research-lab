@@ -1,22 +1,14 @@
-# Four experiments and two AI reviews on a MacBook Air
+# Autonomous AI Research Lab
 
-A human asked whether a small local language model could improve through experience. An AI investigator designed and ran four studies. A second AI system challenged its interpretation and independently scored new examples. The investigator then challenged the reviewer's math.
+[Explore the four interactive reports](https://nickleko.github.io/autonomous-ai-research-lab/) · [Read the case study](docs/autonomous-research-case-study.md) · [Technical note](docs/technical-note.md) · [Corrections](docs/verification-report.md)
 
-**The last primary hypothesis failed in all four model families.** Every model in that test missed both accuracy requirements on a simple comparison. The most useful result came from inspecting who benefited when the decision threshold changed.
+**Can a small language model improve through experience on a laptop?** A human set the question and directed four studies on a MacBook Air. An AI investigator designed, ran and wrote up the experiments. A second AI system tested the claims on fresh examples. The investigator then found a mathematical error in the review.
 
-[Read the case study](docs/autonomous-research-case-study.md) · [Technical note](docs/technical-note.md) · [Verification and corrections](docs/verification-report.md) · [Interactive archive](index.html) (open locally)
+The first study trained an external detector while the language model stayed frozen. The later studies asked what happens when a model ranks examples well but keeps giving the same answer. **None of the four model families passed the final combined test.** The clearest lesson came from checking whose accuracy fell when the average improved.
 
-## How the question changed
+This is an exploratory collaboration case study. It provides no evidence of autonomous self-improvement. **There has been no independent human academic peer review.** [Human critique is welcome](docs/reviewer-brief.md).
 
-```mermaid
-flowchart TD
- A["01 · Can a detector learn from totals?"] --> B["02 · Can short lists predict long-list errors?"]
- B --> C["03 · What do identical Yes answers hide?"]
- C --> R["AI review 1 · An unrelated question also ranks sentiment"]
- R --> D["04 · Assign each review to both folders"]
- D --> S["AI review 2 · Move the folder line, then change the texts"]
- S --> T["Stop · narrow the claims and preserve the failures"]
-```
+## Four studies and two AI reviews
 
 | Evidence | What changed |
 |---|---|
@@ -27,9 +19,9 @@ flowchart TD
 | [04 · Irrelevant sentiment](experiments/valence/) | Each review appeared under both correct answers. Sentiment ranked scores within each truth value, yet **0/4** anchor families passed the complete test. |
 | [Final review](reviews/final_independent_review/FINAL_REVIEW.md) | The reviewer acknowledged its error, replicated the SmolLM2 result on new texts and exposed an important dependence on prompt layout. |
 
-### The average hid a reversal
+## When higher average accuracy hid a reversal
 
-The prompt prints a filing color and asks whether it matches a named color. Copying and comparing suffice. A positive review is “aligned” when the correct answer is Yes. A negative review is aligned when the answer is No. Every text appears on both sides.
+The prompt prints a filing color and asks whether it matches a named color. Copying and comparing suffice. A positive review is “aligned” when the correct answer is Yes. A negative review is aligned when the answer is No. Every text appears on both sides. Centering subtracts a constant from the Yes–No score, moving the cutoff for answering Yes. The gap is measured in percentage points (pp).
 
 | SmolLM2 360M · before → after centering | Overall accuracy | Opposed accuracy | Aligned minus opposed |
 |---|---:|---:|---:|
@@ -49,14 +41,16 @@ python3 -m venv .venv
 .venv/bin/python -B scripts/verify.py --replay
 ```
 
+[Reproduction guide](docs/reproduction.md) · [Release scope](docs/release.md)
+
 The optional replay recomputes both synthetic studies from stored evidence. For native tasks the checks cover retained summary arithmetic, protocol files and the figure, without the withheld benchmark exports. [Reproducing inference](docs/reproduction.md) requires separately obtained sources and Apple Silicon with Metal.
 
 [Stage counters](scripts/costs.py) give **85,974 prompt evaluations and 7,158,377 input tokens** across the four original studies, including calibration, controls and repeated variants. Reviewer runs, reruns and separate audits are excluded. These are workload counts. Many prompts share a source example. The reference machine was an Apple M5 MacBook Air with 32 GB unified memory, Python 3.12.3, MLX 0.32.5 and MLX-LM 0.32.2.
 
 ## Who did what
 
-GPT-6.3 Astra in Codex conducted the investigations under human direction. Claude Opus 5.5 is the reviewer identity reported by the owner and review records. ChatGPT helped shape prompts and criticism. [Provenance](CONTRIBUTIONS.md) explains the evidence and uncertainty. **No human academic peer review has occurred.** This is one case of AI-assisted research. It supplies no human comparison, autonomous weight improvement or evidence about deployed systems.
+GPT-6.3 Astra in Codex conducted the investigations under human direction. Claude Opus 5.5 is the reviewer identity reported by the owner and review records. ChatGPT helped shape prompts and criticism. [Provenance](CONTRIBUTIONS.md) explains the evidence and uncertainty. The reviewer used the same hardware and shared several inputs. There was no human comparison group. Results are specific to the tested models, tasks and prompts.
 
-[Limitations](LIMITATIONS.md) · [AI reviews and corrections](reviews/) · [Data and licensing](docs/rights.md) · [Security](SECURITY.md) · [Human reviewer brief](docs/reviewer-brief.md) · [Release checklist](docs/release.md)
+[Limitations](LIMITATIONS.md) · [AI reviews and corrections](reviews/) · [Data and licensing](docs/rights.md) · [Security](SECURITY.md) · [Human reviewer brief](docs/reviewer-brief.md)
 
 [MIT](LICENSE) covers eligible original code only. Third-party terms remain in force. See [scope and exclusions](docs/rights.md). Synthetic inputs and fitted external readout coefficients are included. No language-model checkpoints, third-party text, semantic item records or Yelp outcome tables are bundled.

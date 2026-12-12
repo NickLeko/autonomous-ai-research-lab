@@ -100,9 +100,16 @@ class Evidence(unittest.TestCase):
                 links=re.findall(r'\]\(([^)\s]+)\)', data)
             for link in links:
                 u=urlsplit(link)
-                if u.scheme in ('http','https'):
+                repo = 'https://github.com/NickLeko/autonomous-ai-research-lab'
+                site = 'https://nickleko.github.io/autonomous-ai-research-lab/'
+                if link.startswith(repo + '/blob/main/'):
+                    target = (ROOT / unquote(u.path.split('/blob/main/', 1)[1])).resolve()
+                elif link.startswith(site):
+                    target = (ROOT / (unquote(u.path[len(urlsplit(site).path):]) or 'index.html')).resolve()
+                elif link == repo or u.scheme in ('http', 'https'):
                     continue
-                target = (path.parent/unquote(u.path)).resolve() if u.path else path
+                else:
+                    target = (path.parent/unquote(u.path)).resolve() if u.path else path
                 self.assertTrue(target.is_relative_to(ROOT) and target.exists(),(path,link))
                 if u.fragment and target.suffix=='.html':
                     other=Page()

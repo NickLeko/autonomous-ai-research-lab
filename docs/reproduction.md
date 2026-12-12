@@ -69,7 +69,12 @@ MODEL_DIR="$QWEN_DIR" bash experiments/forecast/reproduce.sh "$run/forecast"
 
 Study one installs its own pinned environment, regenerates seven synthetic files, extracts features, refits and compares predictions. Study two uses the archived external detectors and checks the checkpoint digest. Study one uses streams listed in its [README](../experiments/study/README.md). The [second generator](../experiments/forecast/design.py) and [exchange generator](../experiments/forecast/exchange.py) define the exact seeds and permutations.
 
-**Native study.** The full factorial run depends on Yelp Polarity. Only if entitled to use each source, run the following. `AUTHORIZED_DATA=1` communicates your own determination to the wrapper and grants no rights. The [wrapper](../experiments/native/reproduce.sh) specifies exact Parquet URLs and revisions, checks generated manifests against original locks and verifies the original prediction digest after calibration and compares complete outputs to 25 hashes. It no longer expects restricted files in the public tree. For a cached run set absolute `DATA_DIR` with sst2, news, rte and yelp Parquet files named as in the wrapper, `SMOL_DIR` and `QWEN_DIR`. Use `PREP_ONLY=1` with a different new destination to test input hashes first.
+**Native study.** The full factorial run depends on Yelp Polarity. Only if entitled to use each source, run the following. `AUTHORIZED_DATA=1` communicates your own determination to the wrapper and grants no rights. The [wrapper](../experiments/native/reproduce.sh) checks regenerated manifests against the original locks, verifies the prediction digest after calibration and compares complete outputs to 25 hashes. It never downloads Yelp. Before running the command, export either of the following settings.
+
+- Set `YELP_PARQUET` to the absolute path of an authorized copy of the Yelp Polarity test Parquet (fancyzhx revision `bbf1c97a1f0cf005e5aded43839fd814654a1557`). The wrapper retrieves the three other inputs at pinned revisions.
+- For cached data, set `DATA_DIR` to an absolute directory containing `sst2.parquet`, `news.parquet`, `rte.parquet` and `yelp.parquet`. For cached models set `SMOL_DIR` and `QWEN_DIR`.
+
+Use `PREP_ONLY=1` with a different new destination to test input hashes first.
 
 ```sh
 AUTHORIZED_DATA=1 bash experiments/native/reproduce.sh "$run/native"

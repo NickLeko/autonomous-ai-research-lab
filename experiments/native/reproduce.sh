@@ -3,6 +3,10 @@
 set -euo pipefail
 : "${1:?supply a new scratch directory}"
 [[ ${AUTHORIZED_DATA:-0} == 1 ]] || { echo "Review docs/rights.md before enabling restricted sources"; exit 2; }
+if [[ -z ${DATA_DIR:-} && ( ${YELP_PARQUET:-} != /* || ! -f ${YELP_PARQUET:-} ) ]]; then
+  echo "Supply DATA_DIR or an absolute YELP_PARQUET path to an authorized local copy" >&2
+  exit 2
+fi
 mkdir "$1"
 run=$(cd "$1" && pwd)
 cd "$(dirname "$0")"
@@ -31,7 +35,7 @@ else
     fetch "$hub/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/$t/validation-00000-of-00001.parquet" "$raw/$t.parquet"
   done
   fetch "$hub/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/data/test-00000-of-00001.parquet" "$raw/news.parquet"
-  fetch "$hub/fancyzhx/yelp_polarity/resolve/bbf1c97a1f0cf005e5aded43839fd814654a1557/plain_text/test-00000-of-00001.parquet" "$raw/yelp.parquet"
+  cp "$YELP_PARQUET" "$raw/yelp.parquet"
 fi
 model_files() {
   mkdir "$run/$1"
