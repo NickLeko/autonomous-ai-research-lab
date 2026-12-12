@@ -1,0 +1,119 @@
+{
+  "batch": 32,
+  "examples": 256,
+  "records": [
+    {
+      "n": 24,
+      "adapt": false,
+      "round": 0,
+      "seconds": 0.9258162920014001,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": true,
+      "round": 0,
+      "seconds": 1.012545959034469,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": true,
+      "round": 1,
+      "seconds": 1.0152342079672962,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": false,
+      "round": 1,
+      "seconds": 0.9147899170056917,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": false,
+      "round": 2,
+      "seconds": 0.9088047499535605,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": true,
+      "round": 2,
+      "seconds": 1.0135141659993678,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": true,
+      "round": 3,
+      "seconds": 1.0290288340183906,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 24,
+      "adapt": false,
+      "round": 3,
+      "seconds": 0.9518264579819515,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": false,
+      "round": 0,
+      "seconds": 1.4012956249644049,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": true,
+      "round": 0,
+      "seconds": 1.5550167079782113,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": true,
+      "round": 1,
+      "seconds": 1.5160479170153849,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": false,
+      "round": 1,
+      "seconds": 1.3799550420371816,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": false,
+      "round": 2,
+      "seconds": 1.3817888330086134,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": true,
+      "round": 2,
+      "seconds": 1.544235875015147,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": true,
+      "round": 3,
+      "seconds": 1.5203527500270866,
+      "direct_disagreements": 0
+    },
+    {
+      "n": 48,
+      "adapt": false,
+      "round": 3,
+      "seconds": 1.4847194169997238,
+      "direct_disagreements": 0
+    }
+  ],
+  "peak_mlx": 1114576172
+}

@@ -1,0 +1,175 @@
+{
+  "exact_matches": {
+    "results/cal_qwen.jsonl": "842f315e091fe62067b65f859c192734fc0da977bedf29e7949d2ccbac778e31",
+    "results/cal_smol.jsonl": "1f9fb2a8066c5c4e75eb340d93f61eaf38fb17aac8cc7bde623672e1e47afb98",
+    "results/decision.json": "7501395543a9f0fc508c5411156700cd607dd8bbf7966704cc3616bec3c38014",
+    "results/forecast.csv": "2d1eabe588e7e84ee41a3271e7df60f4c229e48b9f29c3e81ee13379f52ee417",
+    "results/forecast.sha256": "73e38e26eb057e3cc60a62a1cb0f31c3c970d39b65c10788a705274fdca396d4",
+    "results/forecast_scores.csv": "d477abbd3a2b4a274ddc67aa1e2d1e0658b9190b4c2f0b1c244e81a602ed98a5",
+    "results/manifest.json": "02d4d488a923bd0163683e2bed28a0021c8558e5f378f9b72c6d4e84be831a49",
+    "results/metrics.csv": "c7d815bb92a9d2a7d68a960f0a86371c95c0373326164f1cffda34a777ef7095",
+    "results/restoration.csv": "335c41f9bde8f2d0d5554591ddcd6b21de2fdba03b315f51ac3aeaa0d8ae7680",
+    "results/skew.csv": "81c1cb941a40c15e13a43c9d183e3ce258fec52670c1607a0bd91dc040f251fc",
+    "results/test_qwen.jsonl": "cffdfa0d68b0989031915c375d0088903ccc353eccd22146f20ccc06d787f151",
+    "results/test_smol.jsonl": "43d35db0b62f088f9c89984d2250620f718027c6caf3079de23eaf556a4f3e8d",
+    "replication/cal_qwen.jsonl": "5f1811dbaf3bb54b9923795ccac1f5a3d227a5d092ecbb23933c9801b11acfba",
+    "replication/cal_smol.jsonl": "2017582f8935c3d76d30cae877b8bb75f7960dfae9334a1e4d9ed8099792476d",
+    "replication/comparison.csv": "2a8613ba444924dd68658ac4e00613d03f35f0b4bb7d7cbe308ac4b7434b5d04",
+    "replication/contrasts.csv": "6630b4bfaba6ab170b4d35867963ce83e0e9ed095ea17a214acfc45eca4562b0",
+    "replication/decision.json": "6daa2e9980631f6d56aaf5047eaedcd510a7818f9ebd8785eb16077c68f493a5",
+    "replication/forecast.csv": "560bee5b6fea0bc14730edcfa22edfb0f6b24fb623612d2fe188a8416b7cde79",
+    "replication/forecast.sha256": "a0988127792b05f159aa95f8a54fc940034c8092c6cdf5dc9e8c578397117231",
+    "replication/manifest.json": "05ee21fa9e5a60b9f73c42c5120509da0cdda28728798a8d7475e8e555ad5c7f",
+    "replication/methods.csv": "47fab903c26ac025d04581a3cad299c0e37dd9f8adc975cb8139e5688af1216d",
+    "replication/paired.csv": "957ed24dbe8f8ddb55b96d3d200364f0d2a3b95e965b1bbef97ce27698b1e6e9",
+    "replication/predictions.csv": "f530e2390c0f8aed7164687f4cc105f97d6aacd881de6b6d7562af57997f8372",
+    "replication/test_qwen.jsonl": "ed851267323cb0e907389a420cb76471ccfd148c407e99d0a6c7cb743754b021",
+    "replication/test_smol.jsonl": "7cab17c1feafba1199cf2a0aa2ac4f810ce4a657cd5f3e2ee0bf14276e67e3de"
+  },
+  "second_run_costs": {
+    "replication/cal_cost.json": [
+      {
+        "model": "qwen",
+        "tokens": 101184,
+        "prompts": 1152,
+        "seconds": 8.07241924997652,
+        "peak_bytes": 1138660596,
+        "qa": [
+          0.015625,
+          0.015625,
+          0.015625,
+          0.015625,
+          0.0,
+          0.03125
+        ]
+      },
+      {
+        "model": "smol",
+        "tokens": 105624,
+        "prompts": 1152,
+        "seconds": 7.846539916994516,
+        "peak_bytes": 1148376924,
+        "qa": [
+          0.015625,
+          0.015625,
+          0.03125,
+          0.015625,
+          0.0,
+          0.03125
+        ]
+      }
+    ],
+    "replication/test_cost.json": [
+      {
+        "model": "qwen",
+        "tokens": 335984,
+        "prompts": 3840,
+        "seconds": 29.67124854197027,
+        "peak_bytes": 1153282476,
+        "qa": [
+          0.015625,
+          0.0,
+          0.0,
+          0.015625,
+          0.03125,
+          0.015625
+        ]
+      },
+      {
+        "model": "smol",
+        "tokens": 350912,
+        "prompts": 3840,
+        "seconds": 28.419061957974918,
+        "peak_bytes": 1155684260,
+        "qa": [
+          0.015625,
+          0.0,
+          0.03125,
+          0.015625,
+          0.0,
+          0.015625
+        ]
+      }
+    ],
+    "results/cal_cost.json": [
+      {
+        "family": "qwen",
+        "seconds": 11.62380712502636,
+        "with_audit": 11.630918666021898,
+        "qa": [
+          0.03125,
+          0.015625,
+          0.015625,
+          0.015625,
+          0.03125,
+          0.015625
+        ],
+        "tokens": 154694,
+        "prompts": 1536,
+        "greedy": 0,
+        "peak_bytes": 1146826760,
+        "yes": 9454,
+        "no": 2753
+      },
+      {
+        "family": "smol",
+        "seconds": 11.367332708963659,
+        "with_audit": 11.379445999977179,
+        "qa": [
+          0.015625,
+          0.015625,
+          0.0,
+          0.03125,
+          0.03125,
+          0.015625
+        ],
+        "tokens": 161356,
+        "prompts": 1536,
+        "greedy": 0,
+        "peak_bytes": 1155672256,
+        "yes": 10539,
+        "no": 5230
+      }
+    ],
+    "results/test_cost.json": [
+      {
+        "family": "qwen",
+        "seconds": 39.04531033401145,
+        "with_audit": 45.912886624981184,
+        "qa": [
+          0.015625,
+          0.015625,
+          0.03125,
+          0.015625,
+          0.015625,
+          0.03125
+        ],
+        "tokens": 523100,
+        "prompts": 5664,
+        "greedy": 432,
+        "peak_bytes": 1161425368,
+        "yes": 9454,
+        "no": 2753
+      },
+      {
+        "family": "smol",
+        "seconds": 39.3346068339888,
+        "with_audit": 43.323905333993025,
+        "qa": [
+          0.015625,
+          0.03125,
+          0.0,
+          0.03125,
+          0.015625,
+          0.015625
+        ],
+        "tokens": 546462,
+        "prompts": 5664,
+        "greedy": 432,
+        "peak_bytes": 1161425368,
+        "yes": 10539,
+        "no": 5230
+      }
+    ]
+  }
+}

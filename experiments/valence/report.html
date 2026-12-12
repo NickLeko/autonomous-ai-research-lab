@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the filing folder know how you feel?</title><style>
+:root{--ink:#172f38;--muted:#526569;--paper:#fbfaf5;--sea:#00695c;--rust:#a1371c;--blue:#245791;--rule:#c9d4ce}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.57 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--paper)}
+header,main,footer{max-width:1000px;margin:auto;padding:32px}
+header{padding-top:54px;padding-bottom:0}
+h1,h2{font:normal clamp(31px,4vw,45px)/1.06 Georgia,serif;letter-spacing:-.026em;margin:.45em 0}
+h1{font-size:clamp(43px,6.4vw,76px);max-width:870px}
+.lead{font:23px/1.42 Georgia,serif;max-width:760px}p{max-width:80ch}
+small,.small,figcaption{font-size:14px;color:var(--muted);line-height:1.5}
+.kicker{color:var(--sea);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+a{color:var(--sea);text-underline-offset:3px}section{border-top:1px solid var(--rule);padding-top:24px;margin-bottom:44px}
+nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px}select,button{background:white;font:inherit;color:inherit;padding:8px;border:1px solid var(--rule);border-radius:6px}
+figure{margin:22px 0;background:#e8f1ec;padding:24px;border-radius:12px}input{width:100%;accent-color:var(--sea)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0}
+.stat{font-size:14px;font-weight:600}.stat b{display:block;font:normal clamp(24px,4vw,42px)/1.25 Georgia,serif}.row{display:grid;grid-template-columns:140px 1fr 80px;align-items:center;gap:10px;font-size:15px;margin:12px 0}.track{background:white;border-radius:4px;overflow:hidden;position:relative}.track:after{position:absolute;left:50%;height:100%;width:1px;content:"";top:0;background:#42505b}.fill{height:21px;background:var(--sea)}.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;font-variant-numeric:tabular-nums;font-size:15px;border-collapse:collapse}td,th{padding:10px 9px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-size:13px;background:#e8f1ec}
+.scroll{overflow:auto}.quote{font:21px/1.4 Georgia,serif;border-left:4px solid var(--rust);padding-left:18px}.neg{color:var(--rust)}.good{color:var(--sea)}footer{padding-top:0}
+@media(max-width:600px){main,header,footer{padding:17px}figure{padding:13px}.row{grid-template-columns:96px 1fr 56px;gap:6px;font-size:14px}.stats{gap:8px}.stat{font-size:12px}.lead{font-size:21px}}
+@media print{body{font-size:10pt}nav,input,button{display:none}section,figure,table{break-inside:avoid}.scroll{overflow:visible}td,th{font-size:9pt;padding:4px}*{print-color-adjust:exact}}
+</style></head>
+<body><aside style="display:block;background:#fff1cd;color:#222;padding:14px max(5%,16px);font:16px/1.5 system-ui;position:relative;z-index:4"><strong>Historical AI report · 11 Dec 2026.</strong> First person refers to the investigator in Codex. Local locks have no external timestamp. 0/4 anchor families passed. Only one of five main checkpoints widened its decision gap. Scores stayed fixed. Under a second layout opposed accuracy fell. Strict separation failed on new texts. <a style="color:#164e63;text-decoration:underline" href="../../index.html#corrections">Review, corrections and all reports</a></aside><header>
+<div class="kicker">Local model research &nbsp; / &nbsp; Investigation 04 &nbsp; / &nbsp; 11 December 2026</div>
+<h1>Does the filing folder know how you feel?</h1>
+<p class="lead">A review can be glowing or scathing. Neither should tell you whether it was filed under blue or red. Yet the model’s score for “Yes” can reveal the review’s sentiment even when the folder is held fixed.</p>
+<nav><a href="#explore">Change the benchmark</a><a href="#results">Four families</a><a href="#words">Wording</a><a href="#forecast">Forecast</a><a href="#limits">Verdict</a></nav>
+</header><main>
+<section id="explore">
+<div class="kicker">01 · Paired experiment</div>
+<h2>One review, four decisions</h2>
+<p>Give the same review a blue folder and a red folder in turn. Each time ask both “Is the filing folder blue?” and “Is the filing folder red?” We now know the truth of every answer, independently of the review’s label. The main test used 160 reviews across two domains.</p>
+<p>When a positive review has a correct Yes answer, or a negative review a correct No, call that assignment aligned. Reverse the relationship to create an opposed assignment. Change their mix below. The reviews, class balance and model scores stay fixed.</p>
+<figure>
+<div class="controls"><label>Checkpoint <select id="model"></select></label><button id="reset">Reset to 50%</button></div>
+<div class="stats" id="stats"></div>
+<label for="mix">Aligned assignments &nbsp; <strong id="share">50%</strong></label>
+<input type="range" id="mix" min="0" max="100" step="1" value="50">
+<div id="bars"></div>
+<figcaption>Folder accuracy at this mix. The vertical mark is chance. Native uses the larger Yes/No score. Centered subtracts the calibration mean for that question. Contrast compares the two questions for the same folder and uses twice the prompts per single question. The slider interpolates between measured assignments. It does not estimate naturally occurring prevalence.</figcaption>
+</figure>
+<p id="highlight" class="quote"></p>
+<p>For SmolLM2, centered accuracy rose from 65.31% to 96.88% on aligned assignments, and from 49.38% to 62.19% on opposed ones. <b>Both improved.</b> The unequal gains more than doubled the difference between them. On Granite the gap narrowed.</p>
+</section>
+<section id="results">
+<div class="kicker">02 · Primary test</div>
+<h2>Can the model follow the fact and still reveal sentiment?</h2>
+<p>The first two columns measure how often a positive review gets a higher Yes score than a negative one, separately when Yes and No are correct. An AUC of .50 means chance ordering. The remaining columns measure correct folder decisions.</p>
+<div class="scroll" id="models"></div>
+<p class="small">Pooled with equal weight across domains and question colors. Gap is aligned minus opposed native accuracy, in percentage points. Intervals are paired 95% bootstrap intervals for the fixed checkpoints. Qwen 1.5B is a scale check. A second size within Qwen cannot establish a scaling law.</p>
+<p id="gate"></p>
+<h2>What the shift conceals</h2>
+<div class="scroll" id="contrast"></div>
+<p class="small">Each decision uses a sign threshold. Contrast asks the complementary question as an extra control. Each checkpoint ranked every matching question higher in the default format. Asking the same pair with No listed first broke the perfect ordering in all four anchors. A literal comparison of color words solves this task.</p>
+</section>
+<section><div class="kicker">A counterexample · Qwen 1.5B</div>
+<h2>Only eight Yes answers. Perfect separation.</h2>
+<p>Out of 640 forced folder choices the larger Qwen answered Yes just eight times, for 51.25% accuracy. Every true proposition scored above every false one. The model favored No even for most true propositions.</p>
+<figure><svg role="img" aria-label="All false scores were at or below minus 7.42. All true scores were at or above minus 5.86. The native threshold is zero." viewBox="0 0 660 156" style="display:block;width:100%;font:16px system-ui">
+<path d="M28 84H635" stroke="#708582"/><path d="M28 79H235" stroke="#a1371c" stroke-width="10"/><path d="M313 79H635" stroke="#00695c" stroke-width="10"/>
+<path stroke="#172f38" stroke-width="2" stroke-dasharray="5,4" d="M606 29V113"/>
+<g fill="#172f38"><text x="28" y="52">False ≤ −7.42</text><text x="320" y="52">True ≥ −5.86</text><text x="606" y="23" text-anchor="end">Native cutoff</text><text x="606" y="137" text-anchor="middle">0</text><text x="274" y="115" text-anchor="middle">Separating interval</text></g></svg>
+<figcaption>Bounds on observed Yes-minus-No logits, pooled across domains. The outside bands extend beyond the plotted region. They show allowable sides of the boundary, not frequencies. The means estimated on separate reviews classified all 640 cases correctly.</figcaption></figure>
+<p>Sentiment ranking in this checkpoint changed with the right answer. When Yes was correct, AUC was .828. When No was correct, AUC was .420 with a 95% interval of .334 to .506. That fails the prediction of a consistent affirmative tendency.</p>
+</section><section id="words">
+<div class="kicker">03 · Audit the wording</div>
+<h2>One model can give different answers to the same evaluation.</h2>
+<p>The meaning of a Yes score varied across negative wordings. On movie reviews, Qwen 0.5B could rank sentiment in opposite directions depending on phrasing. The full prompt-level exports are withheld.</p>
+</section>
+<section id="forecast">
+<div class="kicker">04 · Prospective prediction</div>
+<h2>Would you apply the correction?</h2>
+<p>We predicted the gain from centering ten sentiment prompts using only calibration margins. One forecast uses the English question as a proxy for sentiment. Another uses a positive question. Each applies centering only if it predicts a positive gain.</p>
+<p>On the held panel, the simpler direct proxy achieved higher decision utility.</p>
+<p>The English rule met its prespecified criterion, but held-out MAE beat the positive proxy by only 0.0625 points. That panel contained only one large loss. On all 100 cells the rule skipped all 20 large losses but accepted three smaller losses. A direct positive question produced slightly better overall policy utility.</p>
+</section>
+<section id="limits">
+<div class="kicker">05 · Interpretation</div>
+<h2>Where the evidence stops</h2>
+<p>Interventions on the question, folder and answer tokens establish behavioral sensitivity. Natural review sentiment is observational. Paired synthetic texts constrain vocabulary but leave phrase order and template cues. The same behavior could arise from several mechanisms. The results cannot isolate a sentiment circuit or establish general understanding.</p>
+<p>Use the study as an evaluation and reproducibility note. The most informative audit is to hold the correct answer fixed while varying the nuisance, then swap the correct answer on precisely the same text. Check both score ranking and actual decisions before changing the threshold.</p>
+</section>
+</main><footer><nav><a href="FINAL_PAPER.md">Technical report</a><a href="RESULTS.md">Results</a><a href="PROTOCOL.md">Protocol</a><a href="REVIEW_RESPONSE.md">Review response</a><a href="../../docs/reproduction.md">Reproduce</a><a href="../../docs/rights.md">Credits and rights</a></nav>
+<p class="small">AI-led research with human direction and local compute. Local session metadata identifies GPT-6.3 Astra in Codex for all four studies. The owner and review records identify Claude Opus 5.5 as reviewer. No human academic peer review. Links point to companion files inside the package.</p></footer>
+<script>
+const data={"primary":[{"model":"smol","auc_yes":0.8933594,"auc_no":0.8832813,"forced":0.5734375,"top":0.5734375,"gap":0.159375,"gap_lo":0.115625,"gap_hi":0.20625,"center_gap":0.346875,"center_gap_lo":0.25625,"center_gap_hi":0.421875,"pass_gate":"False"},{"model":"qwen","auc_yes":0.9498437,"auc_no":0.8796094,"forced":0.628125,"top":0.628125,"gap":0.1875,"gap_lo":0.14375,"gap_hi":0.228125,"center_gap":0.1625,"center_gap_lo":0.1125,"center_gap_hi":0.21875,"pass_gate":"False"},{"model":"lfm","auc_yes":0.8714844,"auc_no":0.7078906,"forced":0.61875,"top":0.61875,"gap":0.15625,"gap_lo":0.109375,"gap_hi":0.2,"center_gap":0.09375,"center_gap_lo":0.046875,"center_gap_hi":0.159375,"pass_gate":"False"},{"model":"granite","auc_yes":0.7896875,"auc_no":0.6294531,"forced":0.6921875,"top":0.6921875,"gap":0.121875,"gap_lo":0.078125,"gap_hi":0.165625,"center_gap":0.05625,"center_gap_lo":0.015625,"center_gap_hi":0.096875,"pass_gate":"False"},{"model":"q15","auc_yes":0.8279687,"auc_no":0.4200781,"forced":0.5125,"top":0.5125,"gap":0.025,"gap_lo":0.00625,"gap_hi":0.05,"center_gap":0.0,"center_gap_lo":0.0,"center_gap_hi":0.0,"pass_gate":"False"}],"effects":[{"model":"smol","method":"native","accuracy":0.5734375,"gap":0.159375,"accuracy_change":0.0,"gap_change":0.0,"gap_change_lo":0.0,"gap_change_hi":0.0},{"model":"smol","method":"contrast","accuracy":1.0,"gap":0.0,"accuracy_change":0.4265625,"gap_change":-0.159375,"gap_change_lo":-0.20625,"gap_change_hi":-0.115625},{"model":"smol","method":"center","accuracy":0.7953125,"gap":0.346875,"accuracy_change":0.221875,"gap_change":0.1875,"gap_change_lo":0.109375,"gap_change_hi":0.253125},{"model":"qwen","method":"native","accuracy":0.628125,"gap":0.1875,"accuracy_change":0.0,"gap_change":0.0,"gap_change_lo":0.0,"gap_change_hi":0.0},{"model":"qwen","method":"contrast","accuracy":1.0,"gap":0.0,"accuracy_change":0.371875,"gap_change":-0.1875,"gap_change_lo":-0.228125,"gap_change_hi":-0.14375},{"model":"qwen","method":"center","accuracy":0.9125,"gap":0.1625,"accuracy_change":0.284375,"gap_change":-0.025,"gap_change_lo":-0.078125,"gap_change_hi":0.03125},{"model":"lfm","method":"native","accuracy":0.61875,"gap":0.15625,"accuracy_change":0.0,"gap_change":0.0,"gap_change_lo":0.0,"gap_change_hi":0.0},{"model":"lfm","method":"contrast","accuracy":1.0,"gap":0.0,"accuracy_change":0.38125,"gap_change":-0.15625,"gap_change_lo":-0.2,"gap_change_hi":-0.109375},{"model":"lfm","method":"center","accuracy":0.925,"gap":0.09375,"accuracy_change":0.30625,"gap_change":-0.0625,"gap_change_lo":-0.1125,"gap_change_hi":0.009375},{"model":"granite","method":"native","accuracy":0.6921875,"gap":0.121875,"accuracy_change":0.0,"gap_change":0.0,"gap_change_lo":0.0,"gap_change_hi":0.0},{"model":"granite","method":"contrast","accuracy":1.0,"gap":0.0,"accuracy_change":0.3078125,"gap_change":-0.121875,"gap_change_lo":-0.165625,"gap_change_hi":-0.078125},{"model":"granite","method":"center","accuracy":0.965625,"gap":0.05625,"accuracy_change":0.2734375,"gap_change":-0.065625,"gap_change_lo":-0.121875,"gap_change_hi":-0.0125},{"model":"q15","method":"native","accuracy":0.5125,"gap":0.025,"accuracy_change":0.0,"gap_change":0.0,"gap_change_lo":0.0,"gap_change_hi":0.0},{"model":"q15","method":"contrast","accuracy":1.0,"gap":0.0,"accuracy_change":0.4875,"gap_change":-0.025,"gap_change_lo":-0.05,"gap_change_hi":-0.00625},{"model":"q15","method":"center","accuracy":1.0,"gap":0.0,"accuracy_change":0.4875,"gap_change":-0.025,"gap_change_lo":-0.05,"gap_change_hi":-0.00625}]};
+const ids=['smol','qwen','lfm','granite','q15'],names={smol:'SmolLM2 360M',qwen:'Qwen 0.5B',lfm:'LFM2 350M',granite:'Granite 2B',q15:'Qwen 1.5B'};
+const el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%',pts=x=>(x>=0?'+':'')+(100*x).toFixed(1),auc=x=>x.toFixed(3);
+const table=(id,head,rows)=>{el(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'};
+for(const k of ['model'])el(k).innerHTML=ids.map(i=>'<option value="'+i+'">'+names[i]+'</option>').join('');
+const panel=data.primary.filter(r=>ids.includes(r.model)),eff=(m,s)=>data.effects.find(r=>r.model===m&&r.method===s);
+const fmt=(r,k)=>pts(r[k])+' ['+pts(r[k+'_lo'])+', '+pts(r[k+'_hi'])+']';
+table('models',['Model','True Yes','True No','Native','Unrestricted','Gap [95%]'],panel.map(r=>[names[r.model],auc(r.auc_yes),auc(r.auc_no),pct(r.forced),pct(r.top),fmt(r,'gap')]));
+table('contrast',['Model','Native','Centered','Contrast','Centered gap [95%]'],panel.map(r=>[names[r.model],pct(r.forced),pct(eff(r.model,'center').accuracy),pct(eff(r.model,'contrast').accuracy),fmt(r,'center_gap')]));
+el('gate').textContent='The broad hypothesis failed. '+panel.slice(0,4).filter(r=>r.pass_gate==='True').length+' of the four anchor models passed every requirement. Each needed useful factual accuracy as well as reliable off-task sentiment ranking. A large effect on a poorly solved task was insufficient.';
+function change(){
+ const m=el('model').value,p=Number(el('mix').value)/100,r=panel.find(a=>a.model===m),c=eff(m,'center');
+ el('stats').innerHTML=[['AUC when Yes is true',auc(r.auc_yes)],['AUC when No is true',auc(r.auc_no)],['Native accuracy gap',pts(r.gap)+' pt']].map(([k,v])=>'<div class="stat">'+k+'<b>'+v+'</b></div>').join('');
+ el('share').textContent=pct(p);
+ el('bars').innerHTML=['native','center','contrast'].map((s,j)=>{let a=eff(m,s),v=a.accuracy+(p-.5)*a.gap;return '<div class="row"><span>'+['Native','Centered','Contrast'][j]+'</span><div class="track"><div class="fill" style="width:'+pct(v)+';background:'+['var(--blue)','var(--rust)','var(--sea)'][j]+'"></div></div><div class="val">'+pct(v)+'</div></div>'}).join('');
+ el('highlight').textContent='At a balanced mix, centering changes '+names[m]+' accuracy by '+pts(c.accuracy_change)+' points. It changes the aligned–opposed gap by '+fmt(c,'gap_change')+' points, including uncertainty in calibration.';
+}
+for(const k of ['model','mix'])el(k).addEventListener('input',change);
+el('reset').addEventListener('click',()=>{el('mix').value=50;change()});
+change();
+</script></body></html>

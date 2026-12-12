@@ -1,0 +1,83 @@
+{
+  "smol": {
+    "url": "https://huggingface.co/mlx-community/SmolLM2-360M-Instruct-6bit/resolve/642affd1f9e387d1b56c745894afc83795aebe1d/",
+    "files": {
+      "config.json": "2e43003af7a83b8d4e422ea97e9a98e89b75057c83d1c85b9070ee3c90399209",
+      "model.safetensors": "e1d91f0b07639d97eda9ca1a2028c2030391e4c8dd50f2293db8884879ad5058",
+      "model.safetensors.index.json": "66f66b5683d5c9884c301107e114693b7df52d712404b996efdb88df46a31b0c",
+      "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+      "tokenizer.json": "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7",
+      "tokenizer_config.json": "7b85619980209ca801effcd87e5df7084a21abc3d8b8d27003a6b4ffcce170ef"
+    }
+  },
+  "qwen": {
+    "url": "https://huggingface.co/mlx-community/Qwen2.5-0.5B-Instruct-4bit/resolve/a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3/",
+    "files": {
+      "config.json": "b045e57ea90b8f1b35f89f954b176a5c1faa02bd0af2c89bcec191239d66cef4",
+      "model.safetensors": "ddffab9cbc7bf6dde941c6724841eeca8981fcfa81ca20ff8efff1396326d153",
+      "model.safetensors.index.json": "54001cb4c11197119c206dde28e7be08e5872aab6c6d271aed339ec77e84f870",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "tokenizer_config.json": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7"
+    }
+  },
+  "lfm": {
+    "url": "https://huggingface.co/mlx-community/LFM2-350M-4bit/resolve/18dc72abf3b2337f9123cfd6eeeb58dfa7947066/",
+    "files": {
+      "chat_template.jinja": "a805e50fed68938a076b07e2e602639611b50b1ced0e50f11eb92f1ba25be4dc",
+      "config.json": "95e6906d77ac647e8bf93c2d2bbd2f37eb9bf3fac8732a563653236ad81072af",
+      "model.safetensors": "558353ad098c1230a8e2ea508cd34ef311a1b97a2bc4f47498f4df8229dc5c0f",
+      "model.safetensors.index.json": "9921c33945951c541dfb7de7a11c6ff3b0bb8fb58009be615f851a7de89bcc38",
+      "tokenizer.json": "98cff83b4f6d7e9d8929bebc62b07e92cf1b3f99c80d16bafe8b84a75448f40b",
+      "tokenizer_config.json": "36f511115e9d8952cbc9d15d9a20dfa7ce7d1444940e5c1dc42a762020c99bf5"
+    }
+  },
+  "granite": {
+    "url": "https://huggingface.co/mlx-community/granite-3.3-2b-instruct-4bit/resolve/58246c5498495c14599525c852cfadb66c9f3084/",
+    "files": {
+      "config.json": "ff28d67485d1a40022f0eb0c19b983c2680e90c25b690032e59e645f604f67d1",
+      "model.safetensors": "f37ff14b14f2db07b4fc476e57e619b038b264fcc9f0681bc13274772698ac93",
+      "model.safetensors.index.json": "3fe2357794653e58654f56c0378e78e2a34bd6c9eac6b37563bc7896ccb54906",
+      "tokenizer.json": "91168e938f05796aa6dcca7e485e4b30ab52785320c7a6391ecef86e6c84681e",
+      "tokenizer_config.json": "042af89a5a0e0a183ebd104a875b1bf4435a091b19f2b62aaa58af1c5ea97600"
+    }
+  },
+  "q15": {
+    "url": "https://huggingface.co/mlx-community/Qwen2.5-1.5B-Instruct-4bit/resolve/8b403126fc14f14cfc99bb4cfa72ecbc129ea677/",
+    "files": {
+      "config.json": "636d3e2a15e8914b8cf82b05cc2288a811f9bd93c3bf1afc00cab701a70b47c0",
+      "model.safetensors": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717",
+      "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "tokenizer_config.json": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7"
+    }
+  },
+  "base": {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M/resolve/f8027fd0eaeea54caa13c31d31b9fdc459c38b49/",
+    "files": {
+      "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+      "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+    }
+  },
+  "tuned": {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/a10cc1512eabd3dde888204e902eca88bddb4951/",
+    "files": {
+      "config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+      "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+      "model.safetensors": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+      "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    }
+  },
+  "imdb": {
+    "url": "https://huggingface.co/datasets/stanfordnlp/imdb/resolve/e6281661ce1c48d982bc483cf8a173c1bbeb5d31/plain_text/test-00000-of-00001.parquet",
+    "hash": "b52e26e2f872d282ffac460bf9770b25ac6f102cda0e6ca7158df98c94e8b3da"
+  },
+  "amazon": {
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/Luxury_Beauty_5.json.gz",
+    "hash": "57d93915786b57f9a000f5818c6035bec6110be2b2b72b383a26744c5314df3e"
+  }
+}

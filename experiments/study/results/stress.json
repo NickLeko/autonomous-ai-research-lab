@@ -1,0 +1,33 @@
+{
+  "source": "stress.jsonl",
+  "sha256": "6b78e188fb167d65026f526df75e3cde4e70f5980f0f6d5f6202516fe1fffbf7",
+  "batches": [
+    {
+      "count": 900,
+      "tokens": 123,
+      "query_position": 106,
+      "seconds": 8.682646500004921
+    },
+    {
+      "count": 1800,
+      "tokens": 51,
+      "query_position": 34,
+      "seconds": 7.544736083014868
+    }
+  ],
+  "total_seconds": 17.357956041989382,
+  "peak_mlx_bytes": 1290940036,
+  "maxrss_mac_bytes": 890339328,
+  "digits": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ]
+}

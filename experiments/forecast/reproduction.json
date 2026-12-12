@@ -1,0 +1,28 @@
+{
+  "reproduction": "Full rerun from existing checkpoint and environment",
+  "comparisons": {
+    "results/by_detector.csv": "identical bytes",
+    "results/decision.json": "identical bytes",
+    "results/forecast.csv": "identical bytes",
+    "results/long_familiar.npz": "identical numeric arrays",
+    "results/long_gap.npz": "identical numeric arrays",
+    "results/long_letters.npz": "identical numeric arrays",
+    "results/long_words.npz": "identical numeric arrays",
+    "results/means.npz": "identical numeric arrays",
+    "results/metrics.csv": "identical bytes",
+    "results/positions.csv": "identical bytes",
+    "results/precision.npz": "identical numeric arrays",
+    "results/short_familiar.npz": "identical numeric arrays",
+    "results/statistics.csv": "identical bytes",
+    "results/synthetic.npz": "identical numeric arrays",
+    "exchange/audit.csv": "identical bytes",
+    "exchange/constants.json": "identical bytes",
+    "exchange/contrasts.csv": "identical bytes",
+    "exchange/decision.json": "identical bytes",
+    "exchange/long_familiar.npz": "identical numeric arrays",
+    "exchange/long_letters.npz": "identical numeric arrays",
+    "exchange/long_words.npz": "identical numeric arrays",
+    "exchange/metrics.csv": "identical bytes",
+    "exchange/short_familiar.npz": "identical numeric arrays"
+  }
+}

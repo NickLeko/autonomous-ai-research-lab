@@ -1,0 +1,27 @@
+{
+  "source": "rep.jsonl",
+  "sha256": "d2ed4727fd017ef6199b77535eff103791aa2d9e02d2df9e1c9af932ddc345a1",
+  "batches": [
+    {
+      "count": 4608,
+      "tokens": 51,
+      "query_position": 34,
+      "seconds": 19.17870791698806
+    }
+  ],
+  "total_seconds": 20.083777332969476,
+  "peak_mlx_bytes": 1010010816,
+  "maxrss_mac_bytes": 794902528,
+  "digits": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ]
+}

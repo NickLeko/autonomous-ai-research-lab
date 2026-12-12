@@ -1,0 +1,34 @@
+{
+  "short": {
+    "set_total": true,
+    "set_transfer": true,
+    "set_constant": true,
+    "set_residual_equivalent": true,
+    "set_permutation_equivalent": false,
+    "set_constant_vs_I_equivalent": true
+  },
+  "familiar": {
+    "set_total": true,
+    "set_transfer": true,
+    "set_constant": true,
+    "set_residual_equivalent": false,
+    "set_permutation_equivalent": false,
+    "set_constant_vs_I_equivalent": false
+  },
+  "letters": {
+    "set_total": false,
+    "set_transfer": false,
+    "set_constant": true,
+    "set_residual_equivalent": false,
+    "set_permutation_equivalent": true,
+    "set_constant_vs_I_equivalent": false
+  },
+  "words": {
+    "set_total": false,
+    "set_transfer": false,
+    "set_constant": false,
+    "set_residual_equivalent": false,
+    "set_permutation_equivalent": true,
+    "set_constant_vs_I_equivalent": false
+  }
+}

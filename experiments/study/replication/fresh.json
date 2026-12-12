@@ -1,0 +1,27 @@
+{
+  "source": "fresh.jsonl",
+  "sha256": "dcc8606cd9da75add4bddbd2459efee5aab877fae97b0017bdc79ae7c3bbb026",
+  "batches": [
+    {
+      "count": 5760,
+      "tokens": 51,
+      "query_position": 34,
+      "seconds": 23.54810054198606
+    }
+  ],
+  "total_seconds": 24.74404299998423,
+  "peak_mlx_bytes": 1010010816,
+  "maxrss_mac_bytes": 879345664,
+  "digits": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ]
+}

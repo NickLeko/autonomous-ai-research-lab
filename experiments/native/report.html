@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two questions, 640 yeses • Local model study 03</title>
+<style>
+:root{--ink:#162f39;--teal:#006b62;--rust:#a33422;--rule:#cad8d8;--lite:#edf4f2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fcfcf8;font:17px/1.55 system-ui,sans-serif}main,header,footer{max-width:960px;padding:0 30px;margin:auto}header{padding-top:44px}h1,h2{font-family:Georgia,serif;letter-spacing:-.03em;line-height:1.1;font-weight:500}h1{font-size:clamp(42px,6vw,75px);margin:.38em 0}h2{font-size:clamp(28px,4vw,39px);margin:.4em 0}h3{margin-bottom:0;font-size:1.15em}p,li{max-width:82ch}a{color:var(--teal);text-underline-offset:3px}.eyebrow,small,figcaption,.fine{font-size:14px;line-height:1.55;color:#45616a}.eyebrow{letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--teal)}.lead{font:23px/1.4 Georgia,serif}section,footer{padding-top:25px;border-top:1px solid var(--rule);margin-top:36px}footer{padding-bottom:45px}nav{display:flex;gap:17px;flex-wrap:wrap;font-size:15px}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{white-space:nowrap;text-align:right;padding:10px 8px;border-bottom:1px solid var(--rule)}th{background:var(--lite);font-size:13px}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}figure{margin:22px 0;padding:22px;background:var(--lite);border-radius:10px}figcaption{padding-top:12px}.row{display:grid;grid-template-columns:130px 1fr 85px;gap:12px;align-items:center;font-size:16px;margin:12px 0}.track{height:28px;position:relative;background:linear-gradient(90deg,transparent 49.8%,#667 49.8%,#667 50.2%,transparent 50.2%)}.bar{position:absolute;top:3px;height:22px;border-radius:2px}.good{color:var(--teal)}.bad{color:var(--rust)}.row b{text-align:right;font-variant-numeric:tabular-nums}input{width:100%;accent-color:var(--teal)}.note{border-left:4px solid var(--teal);padding:6px 0 6px 18px}code{white-space:normal;font-size:.88em}summary{cursor:pointer;font-weight:650}details{margin:1em 0}li{margin:.55em 0}
+@media(max-width:640px){header,main,footer{padding-left:17px;padding-right:17px}.row{grid-template-columns:85px 1fr 66px;font-size:14px;gap:5px}figure{padding:13px}body{font-size:16px}}
+@media print{body{font-size:11pt;background:white}nav,input{display:none}h2,h3{break-after:avoid}figure,table{break-inside:avoid}th,td{font-size:9pt;padding:5px}.scroll{overflow:visible}*{print-color-adjust:exact}}
+</style><body><aside style="display:block;background:#fff1cd;color:#222;padding:14px max(5%,16px);font:16px/1.5 system-ui;position:relative;z-index:4"><strong>Historical AI report · 11 Dec 2026.</strong> First person refers to the investigator in Codex. Local locks have no external timestamp. Restricted transfer results and pooled comparisons omitted. Later controls found sentiment even under unrelated questions. <a style="color:#164e63;text-decoration:underline" href="../../index.html#corrections">Review, corrections and all reports</a></aside>
+<header>
+<div class="eyebrow">Local model study 03 &nbsp; / &nbsp; 11 December 2026</div>
+<h1>Two questions, 640 yeses</h1>
+<p class="lead">SmolLM2 answered “Yes” when asked whether a review was positive. It also answered “Yes” when asked whether the same review was negative. This happened on all 320 reviews. Correcting the model’s preference for “Yes” helped on one question and hurt on the other.</p>
+<nav><a href="#test">Replication</a><a href="#balance">Class balance</a><a href="#first">Original test</a><a href="#transfer">Transfer</a><a href="#forecast">Prediction</a><a href="#audit">Methods</a><a href="#release">Verdict</a></nav>
+</header>
+<main>
+<section id="test">
+<div class="eyebrow">01 &nbsp; / &nbsp; Targeted replication · passed</div>
+<h2>What a constant answer hides</h2>
+<p>For each review, I recorded the model’s unrestricted first token and how much its native logit for “Yes” exceeded “No.” A larger difference indicated a more positive review under <em>both</em> questions. In the negative question, this placed stronger evidence on the wrong side of the decision.</p>
+<p>Each question had its own threshold, fixed on the same 96 separate movie reviews in the first study. The rule subtracted the mean margin. This required no training and no additional inference per evaluation item. I reused those thresholds unchanged on a disjoint sample of 160 positive and 160 negative reviews.</p>
+<div class="scroll"><table>
+<tr><th>Question about the reviewer</th><th>Top Yes</th><th>Accuracy</th><th>Corrected</th><th>Gain in points [95% CI]</th></tr>
+<tr><td>Positive about the movie?</td><td>320 / 320</td><td>50.00%</td><td>78.44%</td><td class="good">+28.44 [23.75, 32.81]</td></tr>
+<tr><td>Negative about the movie?</td><td>320 / 320</td><td>50.00%</td><td>40.31%</td><td class="bad">−9.69 [−15.00, −4.38]</td></tr>
+</table></div>
+<p class="note"><b>Paired difference in gains of 38.13 percentage points</b> [29.69, 46.56]. The positive question repaired 123 decisions and broke 32. The negative question repaired 73 and broke 104. Every evaluation item was included. Both questions also passed the unrestricted reranking check.</p>
+<p>To measure discrimination, I compared reviews of opposite sentiment. AUC is the fraction of such pairs in which the positive review receives the larger score, with half credit for ties. Chance is .50. Holding “positive review” fixed as the reference, raw Yes margins gave AUC <b>.858</b> [.815, .897] and <b>.652</b> [.591, .710]. Their paired rank correlation was +.693. A model tracking both questions well should give a <em>lower</em> Yes score for positive reviews on the negative question.</p>
+<p>After orienting answers to the intended label, the second AUC is 1 − .652 = .348. The best possible single increasing threshold even with hindsight gave only 50% there, versus 79.06% for the positive question. Translating a threshold preserves rank. AUC below .50 alone would not establish that threshold ceiling. It was computed separately by exhausting all distinct cuts, including constant decisions.</p>
+<p class="fine">The signed contrast emerged in study one (+31.25 and −13.44 points). Only the second, separately locked movie-review test above is confirmatory for this contrast. Its rule required all 640 Yes tokens, gains of at least +5 and at most −5 points with intervals excluding zero, and a positive lower bound for their paired difference. This is a within-benchmark replication on the same checkpoint.</p>
+</section>
+<section id="balance">
+<div class="eyebrow">02 &nbsp; / &nbsp; Sensitivity</div>
+<h2>Where the sign changes</h2>
+<p>The observed errors determine exactly how class balance changes the result if the within-class behavior stays fixed. Move the slider to reweight the same decisions. The thresholds stay fixed.</p>
+<figure>
+<label for="mix">Share of positive reviews &nbsp; <strong id="share">50%</strong></label>
+<input id="mix" type="range" min="0" max="100" value="50" step="1">
+<div class="row"><span>Positive?</span><div class="track"><div class="bar" id="bp" style="left:50%;width:17.77%;background:var(--teal)"></div></div><b id="gp" class="good">+28.44</b></div>
+<div class="row"><span>Negative?</span><div class="track"><div class="bar" id="bn" style="left:43.95%;width:6.05%;background:var(--rust)"></div></div><b id="gn" class="bad">−9.69</b></div>
+<figcaption>Accuracy gain in percentage points. Left of center means harm, right means improvement. Scale ±80 points. The balanced sample is the primary test.</figcaption>
+</figure>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const p=Number(el("mix").value)/100;
+ el("share").textContent=el("mix").value+"%";
+ for(const [k,g] of [["p",100*(123*(1-p)-32*p)/160],["n",100*(73*p-104*(1-p))/160]]){
+  const b=el("b"+k), v=el("g"+k);
+  b.style.left=(50+Math.min(0,g)/1.6)+"%";
+  b.style.width=Math.abs(g)/1.6+"%";
+  b.style.background=g>=0?"var(--teal)":"var(--rust)";
+  v.className=g>=0?"good":"bad";
+  v.textContent=(g>=0?"+":"−")+(Math.abs(g)+1e-10).toFixed(2);
+ }
+}
+el("mix").addEventListener("input",draw);draw();
+</script>
+<p>Let <i>p</i> be the positive fraction. The two changes in accuracy are <code>[123(1−p) − 32p] / 160</code> and <code>[73p − 104(1−p)] / 160</code>. The negative question begins to benefit above <b>58.8%</b> positive. The positive question begins to suffer above <b>79.4%</b>. At 80% positive, the effects are −0.63 and +23.50 points. A gain under skew can therefore coexist with a badly reversed ranking.</p>
+<p class="fine">These breakpoints are descriptive algebra from the observed confusion counts. The original protocol specified 20% and 80% sensitivity checks. Continuous interpolation assumes prior shift only and carries sampling uncertainty.</p>
+</section>
+<section id="first">
+<div class="eyebrow">03 &nbsp; / &nbsp; Original primary test · 1 of 4</div>
+<h2>How far does the counting result extend?</h2>
+<p>Our earlier symbol-counting experiments used an externally trained detector. For familiar long A–H lists under averaged rotations, a fixed shift raised perfect set recovery from 14.58% to 80.63%. On long I–P lists it reached only 27.29%. Those set-level metrics are separate from binary semantic accuracy. I tested whether a prompt could hurt a frozen language model’s accuracy while preserving useful native rankings. The competing explanations were a displaced decision point, damaged discrimination, dependence on the detector or synthetic inputs, and apparent recovery from answer constraints or a favorable label mix.</p>
+<p>I prefixed a hypothetical history stating that 9 of the previous 10 answers were Yes or No, then averaged the two conditions equally for each item. The table reports clean, stressed and corrected accuracy. A large correction alone could not pass. The experiment also required an initial loss and evidence that discrimination survived the stress.</p>
+<div class="scroll"><table>
+<tr><th>Checkpoint · task</th><th>Clean</th><th>Stress</th><th>Corrected</th><th>AUC clean → stress</th><th>Restored?</th></tr>
+<tr><td>Qwen · movies</td><td>73.75%</td><td>64.53%</td><td>90.94%</td><td>.973 → .967</td><td>Yes</td></tr>
+<tr><td>Qwen · news</td><td>56.56%</td><td>59.38%</td><td>96.25%</td><td>.991 → .989</td><td>No loss</td></tr>
+<tr><td>Smol · movies</td><td>50.00%</td><td>50.16%</td><td>80.78%</td><td>.886 → .875</td><td>No loss</td></tr>
+<tr><td>Smol · news</td><td>84.69%</td><td>87.50%</td><td>90.47%</td><td>.913 → .959</td><td>No loss, small gain</td></tr>
+</table></div>
+<p><b>The broad restoration claim failed.</b> All four cells had to pass. Qwen movies lost 9.22 points [5.94, 12.66]. The AUC difference interval was [−.017, .003]. Centering gained 26.41 points [22.19, 30.47], or [22.66, 30.78] with calibration resampling too. Subtracting just the mean shift from the clean prompt achieved 57.19% averaged over histories. The opposite correction achieved 50%. Full centering was also correcting a bias already present on clean examples. Both histories hurt despite their opposite claims, weakening a simple story about copying the suggested answer.</p>
+<p>On newly authored movie pairs the same Qwen stress correction changed 62.50% to 59.38% [gain −12.50, +6.25 points]. The passing public result did not carry over. The replication focused on polarity and option order, so the original history test remains unreplicated.</p>
+<h3>Separate question · Was there already a gap on clean prompts?</h3>
+<div class="scroll"><table>
+<tr><th>Unmodified question</th><th>AUC</th><th>Before → after</th><th>Gain in points [95% CI]</th><th>New split, old offset</th></tr>
+<tr><td>Qwen · movies</td><td>.973</td><td>73.75 → 92.81%</td><td>+19.06 [14.69, 23.13]</td><td>+13.75</td></tr>
+<tr><td>Qwen · news</td><td>.991</td><td>56.56 → 94.38%</td><td>+37.81 [34.06, 41.25]</td><td>+42.19</td></tr>
+<tr><td>Smol · movies</td><td>.886</td><td>50.00 → 81.25%</td><td>+31.25 [26.88, 35.31]</td><td>+28.44</td></tr>
+<tr><td>Smol · news</td><td>.913</td><td>84.69 → 86.25%</td><td>+1.56 [−0.31, 3.44]</td><td>−0.63</td></tr>
+<tr><td>Qwen · entailment</td><td>.799</td><td>72.16 → 72.16%</td><td>0.00 [−4.55, 4.55]</td><td>—</td></tr>
+<tr><td>Smol · entailment</td><td>.504</td><td>50.00 → 51.70%</td><td>+1.70 [−5.68, 8.52]</td><td>—</td></tr>
+</table></div>
+<p>Three of four main clean cells met the secondary criterion of AUC ≥.75 and a gain ≥5 points with a positive lower bound. All three had positive gains above five points again. Thus large decision gaps occur without the external detector, median normalization or synthetic lists. Evidence for transferable semantic reasoning is weaker. On entailment, switching answer order reduced Qwen to 64.20% and centering restored 72.16%, but asking about insufficient evidence yielded oriented AUC .208. Smol’s clean entailment ranking was near chance.</p>
+</section>
+<section id="transfer">
+<div class="eyebrow">04 &nbsp; / &nbsp; Out-of-distribution checks</div>
+<h2>Three ways the correction can fail</h2>
+<h3>1 &nbsp; The question changes the meaning of “Yes”</h3>
+<p>The same Yes token supports opposite sentiment labels under direct and inverse wording. The restricted transfer analysis is withheld from this edition.</p>
+<h3>2 &nbsp; Even the order of the answer words can change discrimination</h3>
+<p>On the same 320 news stories and the same sports question, changing only “Answer with only Yes or No” to “Answer with only No or Yes” moved Smol’s raw AUC from .937 [.909, .961] to .402 [.342, .465]. The original sample had shown .913 to .390. All 320 answers now began with No. The old correction reduced accuracy from 50.00% to 42.81%, with the best hindsight increasing threshold at 50.31%. The raw AUC change was −.535 [−.592, −.478]. This cannot be explained by an additive bias alone.</p>
+<div class="scroll"><table>
+<tr><th>Raw Yes AUC vs original class</th><th>Direct Y/N</th><th>Direct N/Y</th><th>Inverse Y/N</th><th>Inverse N/Y</th><th>Interaction</th></tr>
+<tr><td>Qwen · movies</td><td>.964</td><td>.961</td><td>.481</td><td>.546</td><td>−.068</td></tr>
+<tr><td>Qwen · news</td><td>.993</td><td>.988</td><td>.424</td><td>.643</td><td>−.224</td></tr>
+<tr><td>Smol · movies</td><td>.858</td><td>.765</td><td>.652</td><td>.649</td><td>−.091</td></tr>
+<tr><td>Smol · news</td><td>.937</td><td>.402</td><td>.413</td><td>.660</td><td>−.782</td></tr>
+</table></div>
+<p class="fine">Y/N and N/Y denote answer order. Interaction subtracts the inverse question’s order effect from the direct question’s effect, using unflipped raw margins throughout. For Smol news the inverse effect was +.247 [.184, .309] and interaction −.782 [−.849, −.716]. The inverse question also swaps the named topics, confounding question polarity with topic position. These analyses are secondary. Under N/Y the Smol movie gains with new offsets were +16.25 and +0.31, so opposite gains did not persist across answer orders.</p>
+<h3>3 &nbsp; The evaluation distribution changes</h3>
+<p>I wrote 64 new positive/negative pairs before model scoring. Some reuse the same words with different attribution. For example, “My sister wanted her money back. I stayed to catch the next screening.” is paired with “I wanted my money back. My sister stayed to catch the next screening.” Requiring both decisions correct is harder than rewarding a single keyword. The study did not formally isolate all lexical shortcuts.</p>
+<div class="scroll"><table>
+<tr><th>Clean prompts · new pairs</th><th>Pairs</th><th>Qwen item %</th><th>Qwen pairs solved</th><th>Smol item %</th><th>Smol pairs solved</th></tr>
+<tr><td>Movies</td><td>24</td><td>66.7 → 66.7</td><td>8 → 9</td><td>50.0 → 64.6</td><td>0 → 7</td></tr>
+<tr><td>News</td><td>24</td><td>50.0 → 66.7</td><td>0 → 9</td><td>54.2 → 56.3</td><td>2 → 3</td></tr>
+<tr><td>Entailment</td><td>16</td><td>56.3 → 53.1</td><td>5 → 2</td><td>50.0 → 53.1</td><td>0 → 1</td></tr>
+</table></div>
+<p>On these new movie items, Smol’s positive gain was +14.58 [6.25, 25.00] and negative gain −14.58 [−25.00, −4.17]. These small investigator-authored sets are exploratory. Neither ambiguous sentiment nor annotation error was independently adjudicated. Public data may have appeared in training. Exact normalized disjointness does not exclude near duplicates, common stories or prior exposure.</p>
+</section>
+<section id="forecast">
+<div class="eyebrow">05 &nbsp; / &nbsp; Forecasts saved before test inference</div>
+<h2>Can we predict which corrections will help?</h2>
+<p>For each calibration example I calculated whether a threshold would flip its answer and in which direction. I multiplied that change by the average signed vote of other centered phrasings, then averaged across items. This estimates whether flips fix more errors than they introduce. It assumes alternate prompts track the correct class. The public sampler knew the balanced label mix. The forecast code used scores only and simulated the intervention on calibration items before applying it to test data.</p>
+<p>Specifically, with oriented margin <i>z</i>, offset <i>b</i> and true binary label <i>y</i>, exact gain is the mean of <code>(1[z &gt; b] − 1[z &gt; 0]) × (2y − 1)</code>. Replacing the second term with votes is the uncertain step. The crossing frequency bounds absolute gain on those same items. If one silently complements the true labels the same scores predict the opposite gain. Without assumptions, even perfectly measured margins cannot resolve that ambiguity.</p>
+<div class="scroll"><table>
+<tr><th>MAE in percentage points ↓</th><th>Cells</th><th>Vote</th><th>Zero</th><th>¼ flips</th><th>½ flips</th><th>Signs correct*</th></tr>
+<tr><td>Original public</td><td>36</td><td>7.58</td><td>13.23</td><td>11.08</td><td>11.26</td><td>19 / 21</td></tr>
+<tr><td>Authored pairs</td><td>36</td><td>8.65</td><td>5.99</td><td>7.92</td><td>15.20</td><td>10 / 17</td></tr>
+<tr><td>New movies + news</td><td>12</td><td>7.63</td><td>12.50</td><td>11.17</td><td>12.53</td><td>7 / 8</td></tr>
+</table></div>
+<p>* Signs correct counts cells with absolute gain ≥5 points. Forecast cells share examples. Fractional flip baselines were retrospective on the first study. Transfer and pooled variant rows withheld.</p>
+<p>The first public forecast passed its locked criterion. It beat all five original comparators overall and in both families (MAE 5.65 Qwen, 9.50 Smol). Other public errors were 21.73 for flip fraction, 19.25 for improvement in balance, 21.61 for initial imbalance and 36.50 for the clean answer as proxy. Omitting one task yielded MAE 5.53–9.44. Four of 19 predicted gains ≥5 points were false positives. Always forecasting a positive direction also scores 19/21. The forecast’s average error was −5.81 points.</p>
+<p><b>The forecast failed on the most interesting case.</b> It predicted −2.08 and −25.00 points for the Smol movie questions. The first sign was wrong on both splits. Agreement among phrasings can be misleading when a question reverses which label should be favored. On the authored pairs, predicting zero beat the frozen forecast. I would not use this predictor to authorize a correction without labels.</p>
+<p class="note">A narrower impossibility result follows directly from the replication. A deterministic predictor given only the original 320 raw top tokens gets identical input on both questions. It must issue the same forecast. Its average absolute error over those two arms is at least half the observed gap, <b>19.06 points</b>, by the triangle inequality. This bound does not apply to predictors with prompt identity, scores or labels.</p>
+</section>
+<section id="audit">
+<div class="eyebrow">06 &nbsp; / &nbsp; Design and audit</div>
+<h2>What the evidence can support</h2>
+<p>Separate AI reviewers challenged novelty and methods before the first lock. The methods reviewer saw the discovery aggregates before critiquing the second design. I retained a separate test for the crossed arm with new calibration data, since no original forecast existed for it. Hypotheses, data manifests, score extraction and forecasts are recorded locally. Hashes check integrity. They supply no independent evidence of timing. Outcome summarization scripts were written after the protocols. Both protocols and all reviews are included.</p>
+<ul>
+<li><b>Checkpoints.</b> Fixed <a href="https://huggingface.co/mlx-community/Qwen2.5-0.5B-Instruct-4bit">Qwen2.5 0.5B Instruct 4-bit</a> and <a href="https://huggingface.co/mlx-community/SmolLM2-360M-Instruct-6bit">SmolLM2 360M Instruct 6-bit</a>, with respective Qwen2 and Llama implementations. They share a causal decoder design. Family, scale, quantization, training data and system prompts are confounded. No learned readout, weight update, tools or test-time search.</li>
+<li><b>Data.</b> First study used balanced calibration / evaluation counts of 96 / 320 <a href="https://huggingface.co/datasets/nyu-mll/glue">SST-2 validation</a>, 96 / 320 <a href="https://huggingface.co/datasets/fancyzhx/ag_news">AG News test</a> (sports vs business), 64 / 176 <a href="https://huggingface.co/datasets/nyu-mll/glue">RTE validation</a> (entailment vs insufficient evidence), plus 128 authored items. Second study used 96 / 320 each on disjoint movies, news and <a href="https://huggingface.co/datasets/fancyzhx/yelp_polarity">Yelp Polarity test</a>. Limit 800 source characters, 360 on Yelp. No prompt truncation. Labels were used for stratification, withheld from inference and the forecast functions. The manifest contains labels, so this was procedural separation without external blinding.</li>
+<li><b>Prompts.</b> Clean, swapped answer order, paraphrase, opposite question and two fictional histories in study one. The forecast used centered votes from clean, paraphrase and opposite question, excluding the target itself. Study two crossed question with order on every item. Both used the checkpoint-specific chat formatting and identical templates across shared arms. Positive and negative are operational complements under these binary annotations. Mixed opinions need not obey that assumption.</li>
+<li><b>Native decisions.</b> Compare the first logits for bare Yes and No. Orient the margin toward positive, sports or entailment, and call it positive strictly above zero or its own calibration mean. This is a decision threshold. Conditional Brier scores also appear in the tables. Smol movie inverse Brier improved from .331 to .274 even as accuracy fell from 50% to 36.56%. Better probability scores and better decisions can diverge.</li>
+<li><b>Inference checks.</b> Right padding after scored positions, causal masking, batch size 24. Against individual native forwards on 48 checks, maximum absolute answer-logit difference .03125. The smallest uncorrected raw margin in the focal inverse arm was .046875. Numerical variation could affect literal all-Yes on another backend. The same local rerun matched byte for byte on score records, tables and decisions.</li>
+<li><b>Uncertainty.</b> 4,000 paired percentile bootstrap draws within class, resampling whole review or story items, clustering authored pairs. Primary intervals condition on thresholds and checkpoints. Study one also resamples calibration cases for gains. No simultaneous confidence claims over prompts. Shared models, text and source domains limit inference. Hindsight thresholds use evaluation labels only to diagnose ceilings.</li>
+<li><b>Original rule.</b> All four primary cells needed clean AUC ≥.75, loss ≥5 points, a lower paired 95% bound for AUC change above −.05, gain ≥5 points with lower bound above zero and corrected accuracy at most five points below clean or better. The forecast needed lower MAE than all five controls overall and per family, plus at least 75% directional accuracy on at least four material cells.</li>
+<li><b>Cost.</b> On the local Apple M5 with 32 GB, one complete two-study run covered 24,384 prompts and 2,279,316 initial input tokens. Timed model stages including audits totaled 182.3 seconds, excluding setup, resampling and rerun. Peak MLX allocation was 1.16 GB, distinct from system memory. A 4 GiB allocator setting, 512 MiB cache limit and 900-second model-stage checks during scoring bounded the run. The 5,376 calibration prompts include extra phrasings for prediction. Shifting a saved margin needs no new model pass. Matching the original numbers on rerun establishes repeatability on this setup only.</li>
+</ul>
+</section>
+<section id="release">
+<div class="eyebrow">07 &nbsp; / &nbsp; Prior art and release decision</div>
+<h2>A replication worth sharing</h2>
+<p>The broad effect is established territory. <a href="https://proceedings.mlr.press/v139/zhao21c.html">Contextual calibration</a> addresses answer bias and <a href="https://arxiv.org/abs/2309.17249">Batch Calibration</a> already centers scores. <a href="https://arxiv.org/html/2610.16839v1">Label Collapse, Appendix E</a> distinguishes recovering balance from recovering accuracy. <a href="https://arxiv.org/abs/2505.23783">Work on boundary orientation</a> and <a href="https://aclanthology.org/2024.lrec-main.1255/">AUC versus threshold performance</a> also limit novelty. <a href="https://aclanthology.org/2024.naacl-long.295/">Question consistency research</a> examines semantic inversions. <a href="https://arxiv.org/abs/2404.08382">First-token mismatch</a> motivates auditing generation, and <a href="https://arxiv.org/abs/2305.14802">unlabeled capability estimation</a> anticipates parts of the prediction problem.</p>
+<p>What these experiments add is a reproducible case with identical native responses, opposite signed effects from a fixed correction rule, a precommitted replication, a concrete class-balance boundary and a failed prospective prediction on that very case. The literature search was targeted and cannot establish priority. The observations isolate a score-ordering problem. They do not establish an internal circuit, genuine learning, or general semantic competence.</p>
+<p><b>Recommendation.</b> Prepare a public reproducibility repository and a short technical note focused on this narrow counterexample. Keep the counting studies as motivation and separate experiments. Hold a broader methods paper until independent investigators repeat it with different model scales, precision, prompt paraphrases, naturally varying prevalence and independently labeled, newly collected data. A predictive-method paper would also need a genuinely new model and domain held out together and improvement over a small labeled calibration baseline. No material has been published.</p>
+</section>
+</main>
+<footer><b>Research materials</b><p class="fine">The report is self-contained. Local evidence links work inside the extracted package.</p>
+<nav><a href="../../docs/reproduction.md">Reproduction</a><a href="protocol.md">First protocol</a><a href="protocol2.md">Replication protocol</a><a href="native-literature.md">Prior art</a><a href="native-methods.md">Methods review</a><a href="review2.md">Second review</a><a href="../../docs/technical-note.md">Results and limitations</a></nav></footer>
+</html>

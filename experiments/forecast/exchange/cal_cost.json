@@ -1,0 +1,13 @@
+{
+  "seconds": 2.063827166974079,
+  "peak_mlx_bytes": 931855480,
+  "runs": [
+    {
+      "tag": "cal",
+      "arm": "familiar",
+      "seconds": 1.9690475829993375,
+      "prompts": 480,
+      "tokens": 24480
+    }
+  ]
+}

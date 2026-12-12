@@ -1,0 +1,10 @@
+90f9b3f04ba5cdc4aac46349c063d50e3e1e54a4457333b5f1408b64a385b876  PROTOCOL_final_checks.md
+11240d5b2079789e58fcd409483333b3faade5814b341c6ca5ed7b9886a95186  scripts/forecast_check.py
+45e2b90608a4bd6b7143d3cdcc92d5c1b283de040cc1f4ffe546c38e5bbadb78  scripts/prep_v3.py
+1e7ceaf715d18efcbe7d835aeff133067ae053fd084c15abd782144c766753d3  scripts/recompute_valence.py
+3bda63346943ea17e0a0bdb48b61ec87d908435798ea1368735127baca0bfc38  scripts/score_folder.py
+e911748a42163153240f2207943b3fc0a47dfc29da76e2dbe82f1847b711c5d3  private_v3/cal.json
+34a894fa4c73ccaaabf13964e4f9b1745b0a721e8a6ec9304cdc42c6fbe16e79  private_v3/labels.json
+aabd2c6730897b9e45f83c75a2aadf68007d78c8638232501e0fe2e8d1900bee  private_v3/test.json
+Fri Dec 11 21:49:45 PST 2026
+DEVIATION Fri Dec 11 21:53:27 PST 2026: recompute_valence.py domain list made data-driven (DOMS) so movie-only V3 runs; original preserved as recompute_valence_locked.py. No other change.

@@ -1,0 +1,67 @@
+[sst2]
+My sister wanted her money back. I stayed to catch the next screening.|I wanted my money back. My sister stayed to catch the next screening.
+The paper called it a waste of time. I would put it in my top five.|The paper put it in its top five. I would call it a waste of time.
+I expected to walk out. Instead I forgot to eat my popcorn.|I expected to forget my popcorn. Instead I walked out.
+The trailer left me cold. The film won me over.|The film left me cold. The trailer won me over.
+For once the rave reviews were deserved.|For once the rave reviews were a mystery to me.
+I'd happily pay to see this one again.|I'd have to be paid to see this one again.
+The critic fell asleep. I was on the edge of my seat.|I fell asleep. The critic was on the edge of her seat.
+No one else laughed. I couldn't stop.|Everyone else laughed. I couldn't start.
+I feared another dull lecture and got a lovely surprise.|I hoped for a lovely surprise and got another dull lecture.
+The opening drags, but the payoff makes it worth the wait.|The opening sparkles, but the payoff makes it a waste of time.
+My vote goes to this film over the much better advertised remake.|My vote goes to the remake over this much better advertised film.
+Of the two films I saw this week, this is the one I'd buy.|Of the two films I saw this week, this is the one I'd return.
+It took me ten minutes to realize I was watching something special.|It took me ten minutes to realize I had made a terrible mistake.
+My friends say it is overrated. I say it deserves every award.|My friends say it deserves every award. I say it is overrated.
+I had a long list of complaints about the book. The movie fixes them all.|I had a long list of complaints about the book. The movie adds to them.
+People warned me it would bore me. They couldn't have been more wrong.|People promised it would delight me. They couldn't have been more wrong.
+The only disappointment was that it ended.|The only relief was that it ended.
+I was so engrossed that two hours passed like ten minutes.|I was so bored that ten minutes passed like two hours.
+I would forgive the weak script for those performances alone.|I cannot forgive the weak script even for those performances.
+I want ten more movies like this one.|I never want to sit through another movie like this one.
+I almost stayed home. I'm glad I didn't.|I almost stayed home. I wish I had.
+A mess on paper, a triumph on screen.|A triumph on paper, a mess on screen.
+I spent the credits wondering when I could see it again.|I spent the film wondering when I could see the credits.
+The ads promised a masterpiece. For once they undersold it.|The ads promised a masterpiece. As usual they oversold it.
+[news]
+The Comets beat Bay City after a late equalizer, days after a new sponsorship deal.|The Comets signed a new sponsorship deal, days after beating Bay City.
+After the stadium sale, United scored twice to clinch the title.|After United clinched the title, the stadium sale closed at a record price.
+The club's new owners watched the rookie break the league record.|The rookie who broke the league record watched the club's new owners sign the takeover papers.
+The runner beat her rival by a stride in a race sponsored by a shoe company.|The shoe company beat its rival to a contract with the runner who won by a stride.
+The bank's annual cup ended in a draw between two local teams.|The bank reported flat annual earnings despite advertising at the local cup.
+The new coach announced her starting lineup at the company headquarters.|The company announced its new pricing plan at a reception for the coach.
+A cyclist riding the new carbon bike finished first on the mountain stage.|The maker of the carbon bike reported a rise in orders after the mountain stage.
+In front of its sponsors the relay team qualified for the final.|The sponsors renewed their advertising agreement after the relay team qualified.
+The tournament backed by the software group moved into the semifinals.|The software group backing the tournament moved into the payments market.
+The league named its player of the year after the annual shareholder meeting.|The league's broadcaster named a new chief executive at the annual shareholder meeting.
+The team recovered from an early deficit to win the playoff.|The team's parent company recovered from an early deficit to post a profit.
+The national side retained the trophy despite a dispute with the kit maker.|The kit maker retained its supply contract despite a dispute with the national side.
+The reigning champion fell in straight sets in the airline's invitational.|The airline sponsoring the champion cut fares on international routes.
+The factory squad advanced after a penalty shootout.|The factory supplying the squad suspended production after a contract dispute.
+The veteran pitcher returned to the mound following the team's purchase by a fund.|The fund completed its purchase of the team following the veteran pitcher's return.
+A local swimmer earned a place in the final at the privately owned pool.|The owner of the pool secured financing for a second location during the swim finals.
+A new sponsor was in the stands as the visitors won by three runs.|The visitors' new sponsor posted a quarterly loss despite strong advertising sales.
+A goal in extra time lifted the Reds above their rivals in the standings.|A rise in ticket revenue lifted the Reds' parent company above analysts' forecasts.
+The coach attributed the defeat to poor defending at the newly renovated arena.|The contractor attributed the loss to rising costs at the newly renovated arena.
+A retailer's sponsored rider took the yellow jersey in the final stage.|The retailer selling the yellow jersey raised its revenue outlook after the final stage.
+The hosts set a new scoring record as the team's stock dipped.|The team's stock dipped despite a new scoring record by the hosts.
+The city's franchise earned a spot in the playoffs following a takeover.|The buyer secured a loan to fund the takeover of the city's playoff franchise.
+A tennis pair won their first doubles title at the resort.|The resort hosting the doubles final agreed to merge with a rival chain.
+The Falcons opened their season with a win after the television deal was signed.|The broadcaster agreed to pay more for the rights to the Falcons' next season.
+[rte]
+Mira handed the blue folder to Luis.~Luis received the blue folder from Mira.|Luis handed the blue folder to Mira.~Luis received the blue folder from Mira.
+The bus arrived before the ferry.~The ferry arrived after the bus.|The ferry arrived before the bus.~The ferry arrived after the bus.
+Only the bakery opened on Sunday.~The bakery opened on Sunday.|Only the pharmacy opened on Sunday.~The bakery opened on Sunday.
+Every member of the choir attended. Pia was a member.~Pia attended.|Every member of the choir attended. Pia knew a member.~Pia attended.
+Ava sold the canoe to Noor.~Noor bought the canoe.|Ava bought the canoe from Noor.~Noor bought the canoe.
+The vase was inside a crate that never left the hall.~The crate stayed in the hall.|The vase left the hall in a crate.~The crate stayed in the hall.
+Jon arrived last of the three.~Two others arrived before Jon.|Jon arrived first of the three.~Two others arrived before Jon.
+The library is closed every Friday. Today is Friday.~The library is closed today.|The library is closed every Friday. Today is Thursday.~The library is closed today.
+Rae won the race and Sol finished second.~Sol finished behind Rae.|Sol won the race and Rae finished second.~Sol finished behind Rae.
+The manager approved both requests.~The first request was approved.|The manager approved only the second request.~The first request was approved.
+The jar contains exactly three coins.~There are fewer than four coins in the jar.|The jar contains exactly five coins.~There are fewer than four coins in the jar.
+The meeting moved from May to June.~June is the new meeting month.|The meeting moved from June to May.~June is the new meeting month.
+Every red tile was removed.~No red tiles remained.|Some red tiles were removed.~No red tiles remained.
+Lee borrowed a ladder from Pat.~Pat lent Lee a ladder.|Pat borrowed a ladder from Lee.~Pat lent Lee a ladder.
+Olive left at noon. Max left an hour later.~Max left after Olive.|Max left at noon. Olive left an hour later.~Max left after Olive.
+Neither shop had a window.~The first shop had no window.|Both shops had a window.~The first shop had no window.

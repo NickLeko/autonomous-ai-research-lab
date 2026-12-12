@@ -1,0 +1,39 @@
+{
+  "source": "test.jsonl",
+  "sha256": "b79ed746a90afa41b8676f959a77d978e26831b93efbad28f385bf16add4fca9",
+  "batches": [
+    {
+      "count": 2400,
+      "tokens": 51,
+      "query_position": 34,
+      "seconds": 9.547342540987302
+    },
+    {
+      "count": 600,
+      "tokens": 49,
+      "query_position": 33,
+      "seconds": 2.2912342080380768
+    },
+    {
+      "count": 1200,
+      "tokens": 75,
+      "query_position": 58,
+      "seconds": 7.261610707966611
+    }
+  ],
+  "total_seconds": 19.984663999988697,
+  "peak_mlx_bytes": 1148203048,
+  "maxrss_mac_bytes": 968228864,
+  "digits": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ]
+}

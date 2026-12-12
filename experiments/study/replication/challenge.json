@@ -1,0 +1,33 @@
+{
+  "source": "challenge.jsonl",
+  "sha256": "ea07751189c350d87ec88bc34a4ed1772a1c2403e67cc0a0403fa876e52e2e95",
+  "batches": [
+    {
+      "count": 900,
+      "tokens": 123,
+      "query_position": 106,
+      "seconds": 8.749265999998897
+    },
+    {
+      "count": 1800,
+      "tokens": 51,
+      "query_position": 34,
+      "seconds": 7.6252650410169736
+    }
+  ],
+  "total_seconds": 17.549270041985437,
+  "peak_mlx_bytes": 1290940036,
+  "maxrss_mac_bytes": 883359744,
+  "digits": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ]
+}
