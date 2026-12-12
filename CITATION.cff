@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Identify the version and commit when referring to this research archive. See CONTRIBUTIONS.md for AI and human roles."
+title: "Four experiments and two AI reviews on a MacBook Air"
+type: software
+version: "0.1.0-rc.2"
+authors:
+  - name: "NickLeko and project contributors"

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four experiments and two AI reviews</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,5vw,64px);max-width:1050px;background:#f9f7f1;color:#183237;font:17px/1.58 system-ui}header{border-top:4px solid;padding-top:18px}small,b{font: bold .78rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#086156}h1,h2{font:normal clamp(2.6rem,6.1vw,4.8rem)/1.05 Georgia,serif;letter-spacing:-.035em;margin:.42em 0}h2{font-size:2rem}header p{max-width:710px;font-size:1.15rem}a{color:#095b57;text-underline-offset:.2em}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin:2.4rem 0;gap:1.4rem 2rem}nav a{color:inherit;border-top:1px solid #839894;display:block;text-decoration:none;padding:14px 0}nav a:hover,nav a:focus-visible{color:#016659;background:#eeeee5}strong{display:block;font:normal 1.65rem/1.2 Georgia,serif;margin:.28em 0}article{padding:1.3rem 1.6rem;border-left:4px solid #a74e21;background:#fff0d9}footer{margin-top:2rem}li+li{margin-top:.6em}
+</style></head><body>
+<header><small>Research archive &nbsp; / &nbsp; December 2026</small>
+<h1>Four experiments<br>and two AI reviews</h1>
+<p>A human-directed study on one MacBook Air. A frozen model, an external detector and a disagreement about what a score can tell us.</p>
+<p><b>Final primary result</b> &nbsp; 0 of 4 families met the full criterion. All four missed both accuracy floors on a simple folder comparison.</p></header>
+<nav aria-label="Archived interactive reports">
+<a href="experiments/study/report.html"><b>01 &nbsp; Counting ↗</b><strong>Learning from totals</strong>Change the list and compare five fits at each training size.</a>
+<a href="experiments/forecast/report.html"><b>02 &nbsp; Distance ↗</b><strong>Predicting false matches</strong>Reindex positions and move the cutoff under fixed scores.</a>
+<a href="experiments/native/report.html"><b>03 &nbsp; Native outputs ↗</b><strong>Two questions, 640 yeses</strong>Vary class prevalence and watch the same correction change sign.</a>
+<a href="experiments/valence/report.html"><b>04 &nbsp; Irrelevant cues ↗</b><strong>Which folder?</strong>Change the mix for five checkpoints and read the forecast limitations.</a></nav>
+<article id="corrections"><h2>What changed after review</h2>
+<ul><li>The first reviewer overlooked a simple counterexample. AUC below half can coexist with a useful increasing cutoff.</li>
+<li>Only SmolLM2 widened the aligned–opposed accuracy gap in the original five-checkpoint comparison. Fixed scores cannot reveal a change in causal sensitivity. Moving the folder line first reduced opposed accuracy from 49.06% to 31.88% after centering, even as overall accuracy rose.</li>
+<li>Qwen 1.5B separated true from false perfectly in the original layout and sample. New texts produced two inverted pairs. A layout change also broke perfection.</li>
+<li>These are historical AI reports. Restricted transfer results were removed. Read the release notes before relying on earlier conclusions. No human academic peer review has occurred.</li></ul>
+</article>
+<footer>Text files in the repository &nbsp; <a href="docs/technical-note.md">Technical note</a> · <a href="docs/autonomous-research-case-study.md">Case study</a> · <a href="reviews/README.md">Reviews</a> · <a href="docs/verification-report.md">Verification</a></footer>
+</body></html>
